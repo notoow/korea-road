@@ -7,8 +7,8 @@ const map = L.map("map", {
 const unpackLatLng = (x, y) => L.latLng(33 + y / 10000, 126 + x / 10000);
 const groundOrder = ["neighbor", "land", "park", "water", "stream", "street"];
 const palette = {
-  neighbor: "#ecece3", land: "#eae7df", park: "#d2e0cb",
-  water: "#c1dce9", street: "#fcfbf6", stream: "#b8d3df"
+  neighbor: "#ebebeb", land: "#e7e7e7", park: "#dcdcdc",
+  water: "#d7d7d7", street: "#ffffff", stream: "#cecece"
 };
 
 function prepareGround(features) {
@@ -49,7 +49,7 @@ const AtlasTiles = L.GridLayer.extend({
     tile.width = tile.height = 256 * dpr;
     const ctx = tile.getContext("2d");
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#cbe0eb";
+    ctx.fillStyle = "#dcdcdc";
     ctx.fillRect(0, 0, 256, 256);
     const scale = 2 ** coords.z;
     const originX = coords.x * 256, originY = coords.y * 256;
@@ -78,7 +78,7 @@ const AtlasTiles = L.GridLayer.extend({
       } else {
         ctx.fillStyle = palette[f.kind];
         ctx.fill("evenodd");
-        if (f.kind === "land") { ctx.strokeStyle = "#d1d1c5"; ctx.lineWidth = .8; ctx.stroke(); }
+        if (f.kind === "land") { ctx.strokeStyle = "#d0d0d0"; ctx.lineWidth = .8; ctx.stroke(); }
       }
     }
     return tile;

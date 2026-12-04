@@ -1,8 +1,8 @@
 "use strict";
 const groupInfo = {
-  urban: { name: "서울 간선도로", sample: "강변북로 · 올림픽대로", color: "#0d7a7a", icon: "route" },
-  express: { name: "전국 고속도로", sample: "수도권제1순환 · 경부고속도로", color: "#c85a2b", icon: "map" },
-  national: { name: "일반국도", sample: "국도 1호선 · 7호선 등", color: "#3b4d9b", icon: "layer" }
+  urban: { name: "서울 간선도로", sample: "강변북로 · 올림픽대로", color: "#444444", dashArray: "7 4", icon: "route" },
+  express: { name: "전국 고속도로", sample: "수도권제1순환 · 경부고속도로", color: "#141414", dashArray: null, icon: "map" },
+  national: { name: "일반국도", sample: "국도 1호선 · 7호선 등", color: "#626262", dashArray: "1 4", icon: "layer" }
 };
 const featuredNames = ["강변북로", "올림픽대로", "수도권제1순환고속도로", "경부고속도로", "국도 1호선"];
 const enabled = new Set(Object.keys(groupInfo));
@@ -45,7 +45,7 @@ function updateMap() {
       if (!visible) { road.line.remove(); continue; }
       const widths = zoom < 9 ? { urban: 1.8, express: 1.65, national: .8 } : { urban: 3.1, express: 3.3, national: 1.65 };
       const width = widths[group] + Math.max(0, zoom - 11) * .45;
-      road.line.setStyle({ color: groupInfo[group].color, weight: active ? Math.max(4.5, width + 2) : width,
+      road.line.setStyle({ color: groupInfo[group].color, dashArray: groupInfo[group].dashArray, weight: active ? Math.max(4.5, width + 2) : width,
         opacity: active ? 1 : focusing ? .21 : group === "national" ? .64 : .9 });
       if (!map.hasLayer(road.line)) road.line.addTo(map);
       road.line.bringToFront();
