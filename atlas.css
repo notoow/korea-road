@@ -2,7 +2,7 @@
   color-scheme: light;
   accent-color: #333333;
   --ink: #242424; --muted: #6d6d6d; --control: #222222; --line: #dddddd; --paper: #ffffff;
-  --urban: #444444; --express: #141414; --national: #626262;
+  --urban: #0d7a7a; --express: #c85a2b; --national: #3b4d9b;
   font-family: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   color: var(--ink); background: var(--paper);
 }
@@ -66,8 +66,8 @@ h3 { font-size: 16px; letter-spacing: -.045em }
 .empty { font-size: 14px; color: var(--muted); padding: 12px 0 }
 #data-info { display: flex; align-items: center; gap: 8px; padding: 15px 24px; border-top: 1px solid var(--line); color: #6d6d6d; text-align: left; font-size: 12px }
 #data-info svg { width: 15px; height: 15px }
-.map-area { flex: 1; min-width: 0; position: relative; isolation: isolate; overflow: hidden; background: #dddddd }
-#map { position: absolute; inset: 0; background: #dddddd; font-family: inherit; z-index: 0 }
+.map-area { flex: 1; min-width: 0; position: relative; isolation: isolate; overflow: hidden; background: #cbe0ee }
+#map { position: absolute; inset: 0; background: #cbe0ee; font-family: inherit; z-index: 0 }
 .map-tools { position: absolute; top: 20px; left: 20px; display: flex; gap: 8px }
 .place-chip,#open-panel,.map-legend,.icon { border: 1px solid #cecece; background: #ffffff; border-radius: 5px; box-shadow: 0 2px 5px #3030300d }
 .place-chip,#open-panel { display: flex; gap: 10px; align-items: center; padding: 10px 12px; font-size: 13px }
@@ -84,8 +84,6 @@ h3 { font-size: 16px; letter-spacing: -.045em }
 .map-legend { position: absolute; left: 20px; bottom: 35px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 10px 13px; font-size: 12px; color: #444444 }
 .map-legend span { display: inline-flex; align-items: center; gap: 5px }
 .map-legend i { width: 18px; height: 0; border-top: 3px solid var(--color) }
-.map-legend .urban i { border-top-style: dashed }
-.map-legend .national i { border-top-style: dotted }
 #detail { position: absolute; bottom: 89px; left: 20px; max-width: min(385px, calc(100% - 85px)); background: var(--paper); padding: 16px 18px; border: 1px solid #c7c7c7; border-left: 4px solid var(--color); border-radius: 6px; box-shadow: 0 4px 16px #2c2c2c18 }
 #detail header { display: flex; gap: 10px; align-items: center }
 #detail h3 { font-size: 17px }
@@ -99,7 +97,7 @@ h3 { font-size: 16px; letter-spacing: -.045em }
 .atlas-label { position: absolute; transform: translate(-50%,-50%); white-space: nowrap; font: 600 13px/1.2 "Malgun Gothic",sans-serif; letter-spacing: -.05em; color: #636363; text-shadow: -1px -1px 2px #ffffff,1px 1px 2px white,0 0 4px white; pointer-events: none }
 .atlas-label.major { font-size: 22px; color: #454545; font-weight: 800; letter-spacing: .04em }
 .atlas-label.capital { font: 800 33px/1.1 Batang,serif; color: #454545; letter-spacing: .10em }
-.atlas-label.river { color: #777777; font-family: Batang,serif; font-size: 15px; letter-spacing: .18em }
+.atlas-label.river { color: #547e94; font-family: Batang,serif; font-size: 15px; letter-spacing: .18em }
 .route-label { border: 1px solid var(--color); background: #fffffff5; border-radius: 3px; padding: 2px 5px; color: var(--color); font-size: 11px; font-weight: 700; text-shadow: none }
 .leaflet-tooltip { font-family: inherit; font-weight: 700; color: var(--ink) }
 .mobile-only,#open-panel.mobile-only { display: none }
